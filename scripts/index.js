@@ -1,58 +1,38 @@
-document.querySelectorAll('[data-carousel]').forEach((carousel) => {
-      const track = carousel.querySelector('.carousel-track');
-      const prevBtn = carousel.querySelector('.prev');
-      const nextBtn = carousel.querySelector('.next');
-      let isAnimating = false;
+function moveSlide(trackId, direction) {
+      const track = document.getElementById(trackId);
+      const cards = track.querySelectorAll('.photo-card');
+      const total = cards.length;
+      let visible = 3;
+      if (window.innerWidth <= 640) visible = 1;
+      else if (window.innerWidth <= 960) visible = 2;
 
-      function getStep() {
-        const first = track.firstElementChild;
-        if (!first) return 0;
-        const gap = parseFloat(getComputedStyle(track).gap) || 20;
-        return first.getBoundingClientRect().width + gap;
-      }
+      const maxIndex = Math.max(0, total - visible);
+      let current = parseInt(track.getAttribute('data-index') || '0', 10);
+      current += direction;
 
-      nextBtn.addEventListener('click', () => {
-        if (isAnimating) return;
-        isAnimating = true;
-        const step = getStep();
-        track.style.transition = 'transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1)';
-        track.style.transform = `translateX(-${step}px)`;
+      if (current < 0) current = maxIndex;
+      if (current > maxIndex) current = 0;
 
-        track.addEventListener('transitionend', function handler() {
-          track.removeEventListener('transitionend', handler);
-          track.style.transition = 'none';
-          track.appendChild(track.firstElementChild);
-          track.style.transform = 'translateX(0)';
-          isAnimating = false;
-        });
-      });
+      track.setAttribute('data-index', current);
+      const cardWidth = cards[0].offsetWidth + 20;
+      track.style.transform = `translateX(-${current * cardWidth}px)`;
+    }
 
-      prevBtn.addEventListener('click', () => {
-        if (isAnimating) return;
-        isAnimating = true;
-        const step = getStep();
-        track.style.transition = 'none';
-        track.insertBefore(track.lastElementChild, track.firstElementChild);
-        track.style.transform = `translateX(-${step}px)`;
+    function openModal() {
+      document.getElementById('orderModal').classList.add('active');
+    }
 
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            track.style.transition = 'transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1)';
-            track.style.transform = 'translateX(0)';
-          });
-        });
+    function closeModal() {
+      document.getElementById('orderModal').classList.remove('active');
+    }
 
-        track.addEventListener('transitionend', function handler() {
-          track.removeEventListener('transitionend', handler);
-          isAnimating = false;
-        });
-      });
-    });
+    function closeModalOutside(e) {
+      if (e.target.id === 'orderModal') closeModal();
+    }
 
-    const orderTrigger = document.getElementById('orderTrigger');
-    const orderDropdown = document.getElementById('orderDropdown');
-
-    orderTrigger.addEventListener('click', () => {
-      const isOpen = orderDropdown.classList.toggle('open');
-      orderTrigger.setAttribute('aria-expanded', String(isOpen));
-    });
+    function submitOrder(e) {
+      e.preventDefault();
+      alert('Спасибо! Ваша заявка для ателье «Мама Рози» отправлена.');
+      closeModal();
+      e.target.reset();
+    }

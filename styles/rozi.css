@@ -240,8 +240,18 @@ header::after {
     position: absolute;
     width: 400px;
     height: 400px;
-    bottom: -150px;
+    bottom: -100px;
     margin-left: -160px;
+    z-index: 5;
+    animation: rotation 3s infinite linear;
+}
+
+.purple-button {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    bottom: -80px;
+    margin-left: 910px;
     z-index: 5;
     animation: rotation 3s infinite linear;
 }
@@ -251,7 +261,7 @@ header::after {
     width: 50%;
     height: 40%;
     top: 700px;
-    transform: rotate(8deg);
+    transform: rotate(4deg);
     z-index: 4;
 }
 
@@ -490,7 +500,8 @@ header::after {
 .steps-sticker {
     width: 40%;
     left: 25%;
-    top: 32%;
+    top: 36%;
+    transform: scale(1.2);
 }
 
 
@@ -523,8 +534,8 @@ header::after {
 }
 
 .step-row.pos-1 { margin-top: 8%; width: 53%; height: 150px;}
-.step-row.pos-2 { margin-left: 30%; margin-top: 5%; width: 37%; height: 10%;}
-.step-row.pos-3 { margin-left: -30px; margin-top: 10%; width: 40%; height: 10%;}
+.step-row.pos-2 { margin-left: 30%; margin-top: 5%; width: 37%; height: 150px;}
+.step-row.pos-3 { margin-left: -30px; margin-top: 10%; width: 40%; height: 150px;}
 
 .step-num-badge {
     position: relative;
