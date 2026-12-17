@@ -11,29 +11,23 @@
 </head>
 <body>
 
-  <header class="centered-header">
-    <div class="container header-row">
-      <div class="header-side left">
-        <a href="file:///C:/Users/161PC/Downloads/shop.html" class="active">Магазин</a>
-        <a href="file:///C:/Users/161PC/Downloads/index.html#about">О проекте</a>
-        <a href="file:///C:/Users/161PC/Downloads/index.html#gallery">Галерея</a>
-      </div>
+  <header>
+    <nav class="nav-container">
+      <a href="#" class="nav-link shop">Магазин</a>
+      <a href="#cloth" class="nav-link">Ткани</a>
+      <a href="#threads" class="nav-link">Нитки</a>
 
-      <a href="file:///C:/Users/161PC/Downloads/index.html" class="center-logo">Мама Рози</a>
+      <a href="index.html" class="logo-wrap">
+        <img src="images/логотип без фона.png" alt="#" class="logo">
+      </a>
 
-      <div class="header-side right">
-        <a href="file:///C:/Users/161PC/Downloads/index.html#delivery">Доставка и возврат</a>
-        <a href="file:///C:/Users/161PC/Downloads/index.html#contacts">Контакты</a>
-        <div class="header-icons" aria-hidden="true">
-          <span>♥</span>
-          <span>🛍</span>
-        </div>
-      </div>
-    </div>
+      <a href="#yarn" class="nav-link">Пряжа</a>
+      <a href="#contacts" class="nav-link">Контакты</a>
+    </nav>
   </header>
 
   <main class="catalog-section">
-    <div class="container">
+    <div class="container" id="cloth">
       <div class="catalog-header">
         <h1>Каталог из 15 фирменных тканей</h1>
         <div class="filter-pills" role="tablist">
@@ -256,16 +250,16 @@
         </article>
 
         <!-- №16 -->
-        <article class="fabric-card" data-cat="linen">
+        <article class="fabric-card" data-category="linen">
           <div>
             <div class="swatch-box sw-16"><span class="num-badge">№16</span></div>
             <div class="fabric-specs">60% лён, 40% хлопок • 170 г/м²</div>
-            <h3>Полулён в клетку «Шалфейный чай»</h3>
+            <h2 class="fabric-title">Шерстяной фетр «Ягодный пирог»</h2>
             <p class="fabric-desc">Нежная приглушённая зелёно-кремовая клетка для скатертей, прихваток и фартуков.</p>
           </div>
           <div class="fabric-footer">
             <span class="fabric-price">1 050 ₽ / м</span>
-            <button class="select-cut-btn" data-name="Полулён в клетку «Шалфейный чай»" data-price="1050" data-unit="м">Выбрать отрез</button>
+            <button type="button" class="select-cut-btn" data-name="Полулён в клетку «Шалфейный чай»">Выбрать отрез</button>
           </div>
         </article>
       </div>
@@ -513,7 +507,7 @@
         </div>
 
         <!-- 3. ПУШИСТАЯ ПРЯЖА (15, ВКЛЮЧАЯ ОТТЕНКИ С ФОТО №301–№305) -->
-      <div class="thread-group">
+      <div class="thread-group" id="yarn">
         <div class="thread-group-header">
           <h3>Пушистая пряжа</h3>
           <span class="thread-group-meta">15 цветов · Кид-мохер и велюр-пух · 50 г · 340 ₽ / мот.</span>
@@ -642,7 +636,7 @@
     </div>
   </div>
 
-  <footer>
+  <footer id="contacts">
     <div class="container footer-inner">
       <div>
         <div class="socials-label">соц. сети</div>
