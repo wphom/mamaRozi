@@ -53,6 +53,7 @@ h1, h2, h3 {
 
 img, svg {
     user-select: none;
+    -webkit-user-drag: none;
 }
 
 /* Декоративный разделитель с бусинками и пуговицей */
@@ -494,9 +495,9 @@ header::after {
 
 .img-abs { position: absolute; }
 
-.cloth { width: 45%; transform: translate(2%, -5%) scale(1.4); transform-origin: 55% 40%; z-index: 2;}
+.cloth { width: 45%; transform: translate(2%, -5%) scale(1.4); transform-origin: 55% 40%; z-index: 1;}
 .mouse-img { margin-top: -100px; width: 45%; transform: rotate(-25deg);}
-.needles { margin-left: -460px; width: 31%; height: 100%; rotate: 20deg; scale: 1.1; z-index: 1;}
+.needles { margin-top: 0px; margin-left: -420px; width: 31%; height: 100%; rotate: 20deg; scale: 1.1; z-index: 0;}
 .mouse { width: 20%; margin-top: -350px; margin-left: 750px; transform: scale(2.7) rotate(20deg); z-index: 1;}
 .steps-pin {
     width: 12%;
@@ -511,6 +512,22 @@ header::after {
     left: 10%;
     top: 50%;
     transform: scale(1.2);
+    z-index: 2;
+}
+.green-pin {
+    width: 11%;
+    left: 45%;
+    top: 30%;
+    rotate: 20deg;
+    z-index: 2;
+}
+
+.red-string {
+    scale: 0.38;
+    top: -45%;
+    left: -45%;
+    rotate: -5deg;
+    z-index: 1;
 }
 
 
@@ -590,7 +607,7 @@ header::after {
     background: transparent;
     border: none;
     padding-right: 0px;
-    transform: translate(10%, 20%);
+    transform: translate(15%, 20%);
     z-index: 0;
 }
 .step-row.pos-3::before {
@@ -651,6 +668,32 @@ header::after {
     font-size: 15px;
     color: var(--text-muted);
     line-height: 1.5;
+}
+
+.free-pin {
+    position: absolute;
+    z-index: 10;
+    transform: scale(0.2);
+}
+.f1 {
+    top: 205%;
+    left: 12%;
+    rotate: 40deg;
+}
+.f2 {
+    top: 245%;
+    left: 38%;
+    rotate: 20deg;
+}
+.f3 {
+    top: 215%;
+    left: 65%;
+    rotate: -10deg;
+}
+.f4 {
+    top: 245%;
+    left: 1%;
+    rotate: 15deg;
 }
 
 /* Секция: Фото примеры работ с кружевными рамками */
