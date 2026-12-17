@@ -3,8 +3,8 @@
   src: url(../fonts/1shelleyvolante.ttf);
 }
 @font-face{
-  font-family: 'Century';
-  src: url(../fonts/century_normal.ttf);
+  font-family: 'ofont';
+  src: url(../fonts/ofont.ru_July\ Naive.ttf);
 }
 
 :root {
@@ -44,6 +44,7 @@ body {
     color: var(--text-main);
     line-height: 1.6;
     overflow-x: hidden;
+    font-family: 'ofont';
 }
 
 h1, h2, h3 {
@@ -240,7 +241,7 @@ header::after {
     position: absolute;
     width: 400px;
     height: 400px;
-    bottom: -100px;
+    bottom: -70px;
     margin-left: -160px;
     z-index: 5;
     animation: rotation 3s infinite linear;
@@ -248,9 +249,9 @@ header::after {
 
 .purple-button {
     position: absolute;
-    width: 180px;
-    height: 180px;
-    bottom: -80px;
+    width: 200px;
+    height: auto;
+    bottom: -40px;
     margin-left: 910px;
     z-index: 5;
     animation: rotation 3s infinite linear;
@@ -260,7 +261,7 @@ header::after {
     position: absolute;
     width: 50%;
     height: 40%;
-    top: 700px;
+    top: 675px;
     transform: rotate(4deg);
     z-index: 4;
 }
@@ -296,6 +297,7 @@ header::after {
 
 /* Блок: История Мамы Рози (на фоне клетчатой ткани с кружевной салфеткой) */
 .story-section {
+    margin-top: -100px;
     padding: 18px 0 54px;
 }
 
@@ -337,6 +339,7 @@ header::after {
     font-size: 33px;
     font-weight: 700;
     color: var(--accent);
+    margin-top: 10px;
     margin-bottom: 16px;
     line-height: 1.25;
 }
@@ -458,6 +461,7 @@ header::after {
 
 /* Секция: Как рождается изделие (горизонтальные каскадные плашки со стежком и пуговками) */
 .steps-section {
+    margin-top: -60px;
     padding: 28px 0 64px;
 }
 
@@ -465,11 +469,7 @@ header::after {
     position: relative;
     padding: 40px 32px;
     border-radius: 26px;
-    background-color: #F1EBF8;
-    background-image:
-    linear-gradient(to right, rgba(106, 77, 140, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(106, 77, 140, 0.055) 1px, transparent 1px);
-    background-size: 44px 44px;
+    background-image: url("../images/80e80aa76ca9db6c4d36b902a93de570.jpg");
     border: 1.5px solid var(--border-lace);
     box-shadow: var(--shadow-soft);
 }
@@ -485,22 +485,31 @@ header::after {
 
 .decor { height: auto; }
 
+.decor-anim {
+    animation-name: move;
+    animation-duration: 1s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
 .img-abs { position: absolute; }
 
-.cloth { width: 45%; transform: translate(5%, -15%) scale(1.2);}
-.mouse-img { width: 31%; }
-.needles { width: 31%; height: 100%; rotate: 20deg; }
-.mouse { width: 10%; margin-top: -100px; margin-left: 80px; rotate: 30deg; transform: scaleX(3) scaleY(1.5);}
+.cloth { width: 45%; transform: translate(2%, -5%) scale(1.4); transform-origin: 55% 40%; z-index: 2;}
+.mouse-img { margin-top: -100px; width: 45%; transform: rotate(-25deg);}
+.needles { margin-left: -460px; width: 31%; height: 100%; rotate: 20deg; scale: 1.1; z-index: 1;}
+.mouse { width: 20%; margin-top: -350px; margin-left: 750px; transform: scale(2.7) rotate(20deg); z-index: 1;}
 .steps-pin {
     width: 12%;
     left: 70%;
     top: -8%;
     rotate: -30deg;
+    transform: translate(-34%, 10%);
+    z-index: 2;
 }
 .steps-sticker {
     width: 40%;
-    left: 25%;
-    top: 36%;
+    left: 10%;
+    top: 50%;
     transform: scale(1.2);
 }
 
@@ -514,11 +523,9 @@ header::after {
     display: flex;
     align-items: center;
     gap: 26px;
-    box-shadow: 0 6px 18px rgba(106, 77, 140, 0.08);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* Внутренняя пунктирная строчка на каждой плашке */
 .step-row::before {
     content: "";
     position: absolute;
@@ -530,12 +537,72 @@ header::after {
 
 .step-row:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 26px rgba(106, 77, 140, 0.14);
 }
 
-.step-row.pos-1 { margin-top: 8%; width: 53%; height: 150px;}
-.step-row.pos-2 { margin-left: 30%; margin-top: 5%; width: 37%; height: 150px;}
-.step-row.pos-3 { margin-left: -30px; margin-top: 10%; width: 40%; height: 150px;}
+.step-row.pos-1 { 
+    margin-top: 8%; 
+    width: 53%; 
+    height: 150px;
+    background: transparent;
+    border: none;
+    padding-right: 0px;
+    z-index: 0;
+}
+.step-row.pos-1::before {
+    content: "";
+    position: absolute;
+    width: 120%;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-lace);
+    border-radius: 8px;
+    z-index: -1;
+}
+.pos-2 { 
+    position: relative;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    width: 50%; 
+    height: 150px;
+    background-color: transparent;
+}
+.pos-2::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transform: translate(-20%, 65%) scale(2.3);
+    z-index: 0;
+    background-image: url("../images/стикер\ желтый.png");
+    background-size: 50%;
+    background-repeat: no-repeat;
+    background-position-x: center;
+    background-position-y: center;
+}
+.step-row.pos-3 {
+    text-align: right;
+    margin-left: 200px; 
+    margin-top: 10%; 
+    margin-right: -150px;
+    width: 40%; 
+    height: 150px;
+    background: transparent;
+    border: none;
+    padding-right: 0px;
+    transform: translate(10%, 20%);
+    z-index: 0;
+}
+.step-row.pos-3::before {
+    content: "";
+    position: absolute;
+    width: 140%;
+    transform: translate(-20%);
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-lace);
+    border-radius: 8px;
+    z-index: -1;
+}
 
 .step-num-badge {
     position: relative;
@@ -571,7 +638,7 @@ header::after {
 }
 
 .step-title {
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.5px;
@@ -581,13 +648,14 @@ header::after {
 }
 
 .step-desc {
-    font-size: 13px;
+    font-size: 15px;
     color: var(--text-muted);
     line-height: 1.5;
 }
 
 /* Секция: Фото примеры работ с кружевными рамками */
 .gallery-section {
+    margin-top: -90px;
     padding: 32px 0 56px;
 }
 
@@ -720,23 +788,23 @@ header::after {
     border: none;
     background-color: transparent;
     padding: 22px 54px;
-    font-size: 31px;
+    font-size: 40px;
     font-weight: 700;
     line-height: 1.15;
     color: var(--accent);
     cursor: pointer;
     transition: all 0.25s ease;
+    transform: translate(0, -10%);
 }
 
 .order-pill-btn::before {
     content: "";
     position: absolute;
-    width: 200%;
-    height: 200%;
-    transform: translate(0%, 5%) rotate(180deg);
+    width: 180%;
+    height: 180%;
     z-index: -1;
     background-image: url("../images/плашка\ заказа.png");
-    background-size: 50%;
+    background-size: 70%;
     background-repeat: no-repeat;
     background-position-x: center;
     background-position-y: center;
@@ -986,13 +1054,31 @@ footer::before {
 
 @keyframes move {
     0% {
-        rotate: -30deg;
+        rotate: 0deg;
+    }
+    12.5% {
+        rotate: 1deg;
+    }
+    25% {
+        rotate: 2deg;
+    }
+    12.5% {
+        rotate: 1deg;
     }
     50% {
         rotate: 0deg;
     }
+    62.5% {
+        rotate: -1deg;
+    }
+    75% {
+        rotate: -2deg;
+    }
+    82.5% {
+        rotate: -1deg;
+    }
     100% {
-        rotate: 30deg;
+        rotate: 0deg;;
     }
 }
 
